@@ -185,13 +185,22 @@ npm --prefix frontend run build
 
 ---
 
-## Screenshots / Demo
+## Screenshots
 
-> **TODO before submission:** Add screenshots or a short Loom/GIF recording here showing:
-> 1. Reliability Overview dashboard (light & dark mode)
-> 2. Incident Detail war room (stepper, live timeline, runbook checklist)
-> 3. One-click Markdown Postmortem export modal
-> 4. Service Catalog with derived health statuses
+### Reliability Overview (Light Mode)
+![Reliability Overview Light Mode](docs/screenshots/dashboard-light.png)
+
+### Reliability Overview (Dark Mode)
+![Reliability Overview Dark Mode](docs/screenshots/dashboard-dark.png)
+
+### Incident War Room (`INC-1007`) — Stepper, Root Cause & Runbook Checklist
+![Incident War Room](docs/screenshots/incident-warroom.png)
+
+### One-Click Blameless Markdown Postmortem Export
+![Postmortem Export Modal](docs/screenshots/postmortem-export.jpg)
+
+### Service Catalog & Derived Live Health
+![Service Catalog](docs/screenshots/services-catalog.png)
 
 ---
 
