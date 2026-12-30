@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IncidentLens — Cloud Incident, Runbook & Blameless Postmortem Hub
 
 > A full-stack **MERN** reliability command center built for the **Frigga Cloud Labs** Software Developer Intern technical assessment.
@@ -231,3 +232,6 @@ npm --prefix frontend run build
 ## Author
 
 **Priyanka S V** — Software Developer Intern Candidate, Frigga Cloud Labs
+=======
+# Incident_lens
+>>>>>>> ec08950388e90acd0f379c220c640430c3a30e99
