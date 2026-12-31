@@ -1,4 +1,3 @@
-
 # IncidentLens — Cloud Incident, Runbook & Blameless Postmortem Hub
 
 > A full-stack **MERN** reliability command center built for the **Frigga Cloud Labs** Software Developer Intern technical assessment.
@@ -180,6 +179,7 @@ npm --prefix backend run test:live
 ```bash
 npm --prefix frontend run build
 
+
 ### Verified Test Results
 - **Unit tests (`npm --prefix backend test`):** `7/7` passed (`137.8ms`) — lifecycle transitions, duration calculation, service health derivation, MTTR math, resolution guardrails, and Markdown postmortem export.
 - **Live API integration test (`npm --prefix backend run test:live`):** `1/1` passed (`5.4s`) — full workflow against MongoDB Atlas (`health → 401 guard → demo auth → analytics/services → Zod validation → create → blocked resolve → timeline → resolve → postmortem → cleanup`).
@@ -187,29 +187,28 @@ npm --prefix frontend run build
   - 1600 modules transformed.
   - JavaScript bundle: 251.61 kB (73.93 kB gzip).
   - CSS bundle: 15.21 kB (4.06 kB gzip).
----
 
 ## Screenshots
 
-
 ### Reliability Overview (Light Mode)
-![Dashboard Light Mode](docs/screenshots/dashboard-light.png)
+![Reliability Overview Light Mode](docs/screenshots/dashboard-light.png)
 
 ### Reliability Overview (Dark Mode)
-![Dashboard Dark Mode](docs/screenshots/dashboard-dark.png)
+![Reliability Overview Dark Mode](docs/screenshots/dashboard-dark.png)
 
-### Incident War Room
+### Incident War Room (`INC-1007`) — Stepper, Root Cause & Runbook Checklist
 ![Incident War Room](docs/screenshots/incident-warroom.png)
 
 ### One-Click Blameless Markdown Postmortem Export
-![Postmortem Export](docs/screenshots/postmortem-export.jpg)
+![Postmortem Export Modal](docs/screenshots/postmortem-export.jpg)
 
 ### Service Catalog & Derived Live Health
-![Service Catalog](docs/screenshots/services-catalog.png)s
+![Service Catalog](docs/screenshots/services-catalog.png)
 
 ---
 
 ## AI Development Experience (Code0 VS Code Extension)
+
 
 | # | Development Activity | How Code0 Helped | What I Independently Verified | Final Outcome |
 | --- | --- | --- | --- | --- |
@@ -218,6 +217,7 @@ npm --prefix frontend run build
 | 3 | Frontend Copy Command Feature | Helped with the reusable Copy Command button for runbook commands and incident checklists. | Ran the frontend production build successfully using `npm --prefix frontend run build`. | Frontend build completed successfully with 1600 modules transformed. |
 | 4 | Frontend Error/Edge-Case Debugging | Helped inspect frontend components and understand possible issues. | Reviewed the affected frontend files. | Improved understanding of frontend component behaviour. |
 | 5 | Test Coverage Review | Suggested additional edge-case tests for resolution validation, service status and MTTR calculations. | Reviewed the suggested test cases and existing test logic. | Identified additional test cases for improving test coverage. |
+
 
 ## Known Limitations & Future Improvements
 
@@ -232,4 +232,3 @@ npm --prefix frontend run build
 ## Author
 
 **Priyanka S V** — Software Developer Intern Candidate, Frigga Cloud Labs
-
