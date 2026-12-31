@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # IncidentLens — Cloud Incident, Runbook & Blameless Postmortem Hub
 
 > A full-stack **MERN** reliability command center built for the **Frigga Cloud Labs** Software Developer Intern technical assessment.
@@ -24,6 +24,7 @@ IncidentLens helps engineering and DevOps teams move away from scattered Slack t
 3. **Executable Runbooks Library (`/runbooks`)**
    - Maintain reusable troubleshooting playbooks with CLI commands linked to services/categories (`Database`, `Kubernetes`, `Networking`, `Deployment`, `Auth/Security`).
    - Attaching a runbook snapshots its steps into an interactive checklist inside the incident war room.
+   - Copy CLI commands directly to the clipboard using the Copy Command button.
 
 4. **Reliability Analytics Dashboard (`/`)**
    - Powered by a single MongoDB `$facet` aggregation pipeline calculating:
@@ -97,8 +98,8 @@ For API endpoint details and architecture diagram, see [docs/ARCHITECTURE.md](do
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/incidentlens.git
-cd incidentlens
+git clone https://github.com/Priya178-star/Incident_lens.git
+cd Incidentlens
 ```
 
 ### 2. Install Dependencies
@@ -175,15 +176,20 @@ npm --prefix backend run test:live
 ```
 
 ### Frontend Production Build Check
+
 ```bash
 npm --prefix frontend run build
-```
+
 
 ### Verified Test Results
 - **Unit tests (`npm --prefix backend test`):** `7/7` passed (`137.8ms`) — lifecycle transitions, duration calculation, service health derivation, MTTR math, resolution guardrails, and Markdown postmortem export.
 - **Live API integration test (`npm --prefix backend run test:live`):** `1/1` passed (`5.4s`) — full workflow against MongoDB Atlas (`health → 401 guard → demo auth → analytics/services → Zod validation → create → blocked resolve → timeline → resolve → postmortem → cleanup`).
-- **Frontend production build (`npm --prefix frontend run build`):** Built cleanly in `2.51s` (`1599` modules, `dist/assets/index-DKGxbxTN.js` `250.87 kB` / `73.77 kB` gzip).
-
+- Successfully built using Vite 6.4.6 in 2.35s
+1600 modules
+251.61 kB JavaScript
+73.93 kB gzip
+15.21 kB CSS
+4.06 kB CSS gzip
 ---
 
 ## Screenshots
@@ -207,17 +213,15 @@ npm --prefix frontend run build
 
 ## AI Development Experience (Code0 VS Code Extension)
 
-> **Important:** Replace the placeholders below with your **actual** observations after running Code0 (`frigga.code0`) in VS Code! Follow [CODE0_WORKFLOW_GUIDE.md](CODE0_WORKFLOW_GUIDE.md) for 5 concrete prompts to run against this repository.
 
 | # | Development Activity | How Code0 Helped | What I Independently Verified | Final Outcome |
 | --- | --- | --- | --- | --- |
-| 1 | Architecture & Codebase Understanding | *[Fill in after running Code0]* | *[What you checked/confirmed]* | *[Outcome]* |
-| 2 | Incident Transition & Guardrail Review | *[Fill in after running Code0]* | *[Tests run / edge cases checked]* | *[Outcome]* |
-| 3 | MongoDB Aggregation Pipeline Audit | *[Fill in after running Code0]* | *[Checked `/api/v1/analytics/dashboard` output]* | *[Outcome]* |
-| 4 | Frontend Error/Edge-Case Debugging | *[Fill in after running Code0]* | *[Tested manually in browser]* | *[Outcome]* |
-| 5 | Test Coverage Expansion | *[Fill in after running Code0]* | *[Ran `npm test` and verified assertions]* | *[Outcome]* |
+| 1 | Incident Workflow Understanding | Helped trace the incident resolution flow from the frontend to the backend and MongoDB. | Reviewed `IncidentDetailPage.jsx`, API calls, routes, controller and service synchronization logic. | Understood how an incident moves to Resolved and how service health is updated. |
+| 2 | Backend Validation and Security Review | Reviewed authentication, authorization, routes and validation logic and suggested possible improvements. | Examined middleware, route permissions, validators and error-handling logic. | Identified areas that may need stronger validation and security checks. |
+| 3 | Frontend Copy Command Feature | Helped with the reusable Copy Command button for runbook commands and incident checklists. | Ran the frontend production build successfully using `npm --prefix frontend run build`. | Frontend build completed successfully with 1600 modules transformed. |
+| 4 | Frontend Error/Edge-Case Debugging | Helped inspect frontend components and understand possible issues. | Reviewed the affected frontend files. | Improved understanding of frontend component behaviour. |
+| 5 | Test Coverage Review | Suggested additional edge-case tests for resolution validation, service status and MTTR calculations. | Reviewed the suggested test cases and existing test logic. | Identified additional test cases for improving test coverage. |
 
----
 
 ## Known Limitations & Future Improvements
 
@@ -232,6 +236,5 @@ npm --prefix frontend run build
 ## Author
 
 **Priyanka S V** — Software Developer Intern Candidate, Frigga Cloud Labs
-=======
-# Incident_lens
->>>>>>> ec08950388e90acd0f379c220c640430c3a30e99
+
+
