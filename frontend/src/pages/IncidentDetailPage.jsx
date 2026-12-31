@@ -11,6 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { api } from "../api/client";
+import { CopyCommandButton } from "../components/CopyCommandButton";
 import {
   ActionStatusBadge,
   IncidentStatusBadge,
@@ -458,7 +459,12 @@ export function IncidentDetailPage() {
                       >
                         {step.text}
                       </div>
-                      {step.command && <code className="cmd-snippet">{step.command}</code>}
+                      {step.command && (
+                        <div style={{ display: "flex", alignItems: "center", gap: 4, marginTop: 6 }}>
+                          <code className="cmd-snippet">{step.command}</code>
+                          <CopyCommandButton command={step.command} size={12} />
+                        </div>
+                      )}
                       {step.completed && step.completedBy && (
                         <div style={{ fontSize: 11, color: "var(--ok)", marginTop: 4 }}>
                           Done by {step.completedBy}

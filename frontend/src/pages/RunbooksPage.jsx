@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { BookOpen, Clock, Edit2, Plus, Search, Trash2, X } from "lucide-react";
+import { CopyCommandButton } from "../components/CopyCommandButton";
 import { api } from "../api/client";
 import { Modal } from "../components/Modal";
 import { EmptyState } from "../components/EmptyState";
@@ -232,7 +233,12 @@ export function RunbooksPage() {
                 {rb.steps.map((step, i) => (
                   <li key={i} style={{ fontSize: 12.5 }}>
                     <div>{step.text}</div>
-                    {step.command && <code className="cmd-snippet">{step.command}</code>}
+                    {step.command && (
+                      <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <code className="cmd-snippet">{step.command}</code>
+                        <CopyCommandButton command={step.command} size={12} />
+                      </div>
+                    )}
                   </li>
                 ))}
               </ol>
