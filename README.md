@@ -1,3 +1,4 @@
+
 # IncidentLens — Cloud Incident, Runbook & Blameless Postmortem Hub
 
 > A full-stack **MERN** reliability command center built for the **Frigga Cloud Labs** Software Developer Intern technical assessment.
@@ -27,11 +28,11 @@ IncidentLens helps engineering and DevOps teams move away from scattered Slack t
 
 4. **Reliability Analytics Dashboard (`/`)**
    - Powered by a single MongoDB `$facet` aggregation pipeline calculating:
-     - Active incidents & active P1/P2 count
-     - Overall **MTTR** (Mean Time To Resolution) and MTTR per severity
-     - **SLA target attainment %**
-     - 6-week incident volume trend (total vs. high-severity)
-     - Most affected services (`$lookup` join)
+     - Active incidents and active P1/P2 count.
+     - Overall **MTTR** (Mean Time To Resolution) and MTTR per severity.
+     - **SLA target attainment %**.
+     - 6-week incident volume trend (total vs. high-severity).
+     - Most affected services (`$lookup` join).
 
 5. **Follow-Up Action Items (`/action-items`)**
    - Track preventive postmortem tasks (`Open` → `In Progress` → `Done`) with owner, priority, due date, and back-link to the originating incident.
@@ -59,7 +60,7 @@ IncidentLens helps engineering and DevOps teams move away from scattered Slack t
 
 ## Application Architecture
 
-```
+```text
 Frigga_project/
 ├── backend/
 │   ├── src/
@@ -92,29 +93,36 @@ For API endpoint details and architecture diagram, see [docs/ARCHITECTURE.md](do
 ## Setup & Installation
 
 ### Prerequisites
+
 - **Node.js** `>= 18.18.0` and `npm`
 - **MongoDB Atlas** free cluster URI (recommended) — or local MongoDB Community Server
 
 ### 1. Clone the Repository
+
 ```bash
 git clone https://github.com/Priya178-star/Incident_lens.git
 cd Incident_lens
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 npm --prefix backend install
 npm --prefix frontend install
 ```
+
 *(Or simply run `npm run install:all` from the repository root.)*
 
 ### 3. Configure Environment Variables
 
 **Backend (`backend/.env`):**
+
 Copy `backend/.env.example` to `backend/.env` and update values:
+
 ```bash
 cp backend/.env.example backend/.env
 ```
+
 ```env
 PORT=5000
 NODE_ENV=development
@@ -124,21 +132,26 @@ JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 DEMO_MODE=true
 ```
+
 > **Local MongoDB fallback:** set `MONGO_URI=mongodb://127.0.0.1:27017/incidentlens`
 
 **Frontend (`frontend/.env` — optional):**
+
 In local development, Vite automatically proxies `/api` to `http://localhost:5000`, so no frontend `.env` is required. Only set `VITE_API_URL` if deploying the frontend separately.
 
 ### 4. Seed Realistic Demo Data
+
 ```bash
 npm --prefix backend run seed
 ```
+
 This creates:
-- Demo engineer account: `demo@incidentlens.dev` / `DemoPass@123` (also available via the **1-Click Demo Workspace** button)
-- 6 microservices (`auth-gateway`, `billing-api`, `k8s-scheduler`, `postgres-primary`, `notification-worker`, `edge-cdn-proxy`)
-- 4 troubleshooting runbooks with real CLI commands
-- 8 incidents (2 active + 6 resolved spanning the past 5 weeks)
-- 6 preventive action items
+
+- Demo engineer account: `demo@incidentlens.dev` / `DemoPass@123` (also available via the **1-Click Demo Workspace** button).
+- 6 microservices (`auth-gateway`, `billing-api`, `k8s-scheduler`, `postgres-primary`, `notification-worker`, `edge-cdn-proxy`).
+- 4 troubleshooting runbooks with real CLI commands.
+- 8 incidents (2 active + 6 resolved spanning the past 5 weeks).
+- 6 preventive action items.
 
 ---
 
@@ -147,11 +160,13 @@ This creates:
 Open two terminals from the project root:
 
 **Terminal 1 — Backend API (`http://localhost:5000`):**
+
 ```bash
 npm --prefix backend run dev
 ```
 
 **Terminal 2 — React Frontend (`http://localhost:5173`):**
+
 ```bash
 npm --prefix frontend run dev
 ```
@@ -163,13 +178,17 @@ Visit `http://localhost:5173` and click **Explore Demo Workspace (1-Click)** or 
 ## Testing & Validation
 
 ### Unit Tests (No database required)
+
 Tests lifecycle transitions, duration calculations, service status derivation, MTTR math, resolution guardrails, and Markdown postmortem generation:
+
 ```bash
 npm --prefix backend test
 ```
 
 ### Live API Integration Smoke Test (Requires running seeded backend)
+
 Tests `/health`, JWT rejection, demo login, Zod validation errors, full incident lifecycle, timeline updates, resolution guardrails, Markdown export, and cleanup:
+
 ```bash
 npm --prefix backend run test:live
 ```
@@ -178,9 +197,10 @@ npm --prefix backend run test:live
 
 ```bash
 npm --prefix frontend run build
-
+```
 
 ### Verified Test Results
+
 - **Unit tests (`npm --prefix backend test`):** `7/7` passed (`137.8ms`) — lifecycle transitions, duration calculation, service health derivation, MTTR math, resolution guardrails, and Markdown postmortem export.
 - **Live API integration test (`npm --prefix backend run test:live`):** `1/1` passed (`5.4s`) — full workflow against MongoDB Atlas (`health → 401 guard → demo auth → analytics/services → Zod validation → create → blocked resolve → timeline → resolve → postmortem → cleanup`).
 - **Frontend production build:** Successfully built using Vite 6.4.6 in 2.35s.
@@ -188,27 +208,33 @@ npm --prefix frontend run build
   - JavaScript bundle: 251.61 kB (73.93 kB gzip).
   - CSS bundle: 15.21 kB (4.06 kB gzip).
 
+---
+
 ## Screenshots
 
 ### Reliability Overview (Light Mode)
+
 ![Reliability Overview Light Mode](docs/screenshots/dashboard-light.png)
 
 ### Reliability Overview (Dark Mode)
+
 ![Reliability Overview Dark Mode](docs/screenshots/dashboard-dark.png)
 
 ### Incident War Room (`INC-1007`) — Stepper, Root Cause & Runbook Checklist
+
 ![Incident War Room](docs/screenshots/incident-warroom.png)
 
 ### One-Click Blameless Markdown Postmortem Export
+
 ![Postmortem Export Modal](docs/screenshots/postmortem-export.jpg)
 
 ### Service Catalog & Derived Live Health
+
 ![Service Catalog](docs/screenshots/services-catalog.png)
 
 ---
 
 ## AI Development Experience (Code0 VS Code Extension)
-
 
 | # | Development Activity | How Code0 Helped | What I Independently Verified | Final Outcome |
 | --- | --- | --- | --- | --- |
@@ -218,6 +244,7 @@ npm --prefix frontend run build
 | 4 | Frontend Error/Edge-Case Debugging | Helped inspect frontend components and understand possible issues. | Reviewed the affected frontend files. | Improved understanding of frontend component behaviour. |
 | 5 | Test Coverage Review | Suggested additional edge-case tests for resolution validation, service status and MTTR calculations. | Reviewed the suggested test cases and existing test logic. | Identified additional test cases for improving test coverage. |
 
+---
 
 ## Known Limitations & Future Improvements
 
@@ -231,4 +258,4 @@ npm --prefix frontend run build
 
 ## Author
 
-**Priyanka S V** — Software Developer Intern Candidate, Frigga Cloud Labs
+**Priyanka S V** — Software Developer Intern Candidate, Frigga Cloud Labs.
