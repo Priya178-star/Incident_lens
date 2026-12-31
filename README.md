@@ -1,4 +1,4 @@
-
+<<<<<<< HEAD
 # IncidentLens — Cloud Incident, Runbook & Blameless Postmortem Hub
 
 > A full-stack **MERN** reliability command center built for the **Frigga Cloud Labs** Software Developer Intern technical assessment.
@@ -99,7 +99,7 @@ For API endpoint details and architecture diagram, see [docs/ARCHITECTURE.md](do
 ### 1. Clone the Repository
 ```bash
 git clone https://github.com/Priya178-star/Incident_lens.git
-cd Incidentlens
+cd Incident_lens
 ```
 
 ### 2. Install Dependencies
@@ -180,16 +180,13 @@ npm --prefix backend run test:live
 ```bash
 npm --prefix frontend run build
 
-
 ### Verified Test Results
 - **Unit tests (`npm --prefix backend test`):** `7/7` passed (`137.8ms`) — lifecycle transitions, duration calculation, service health derivation, MTTR math, resolution guardrails, and Markdown postmortem export.
 - **Live API integration test (`npm --prefix backend run test:live`):** `1/1` passed (`5.4s`) — full workflow against MongoDB Atlas (`health → 401 guard → demo auth → analytics/services → Zod validation → create → blocked resolve → timeline → resolve → postmortem → cleanup`).
-- Successfully built using Vite 6.4.6 in 2.35s
-1600 modules
-251.61 kB JavaScript
-73.93 kB gzip
-15.21 kB CSS
-4.06 kB CSS gzip
+- **Frontend production build:** Successfully built using Vite 6.4.6 in 2.35s.
+  - 1600 modules transformed.
+  - JavaScript bundle: 251.61 kB (73.93 kB gzip).
+  - CSS bundle: 15.21 kB (4.06 kB gzip).
 ---
 
 ## Screenshots
@@ -213,7 +210,6 @@ npm --prefix frontend run build
 
 ## AI Development Experience (Code0 VS Code Extension)
 
-
 | # | Development Activity | How Code0 Helped | What I Independently Verified | Final Outcome |
 | --- | --- | --- | --- | --- |
 | 1 | Incident Workflow Understanding | Helped trace the incident resolution flow from the frontend to the backend and MongoDB. | Reviewed `IncidentDetailPage.jsx`, API calls, routes, controller and service synchronization logic. | Understood how an incident moves to Resolved and how service health is updated. |
@@ -221,7 +217,6 @@ npm --prefix frontend run build
 | 3 | Frontend Copy Command Feature | Helped with the reusable Copy Command button for runbook commands and incident checklists. | Ran the frontend production build successfully using `npm --prefix frontend run build`. | Frontend build completed successfully with 1600 modules transformed. |
 | 4 | Frontend Error/Edge-Case Debugging | Helped inspect frontend components and understand possible issues. | Reviewed the affected frontend files. | Improved understanding of frontend component behaviour. |
 | 5 | Test Coverage Review | Suggested additional edge-case tests for resolution validation, service status and MTTR calculations. | Reviewed the suggested test cases and existing test logic. | Identified additional test cases for improving test coverage. |
-
 
 ## Known Limitations & Future Improvements
 
@@ -236,5 +231,6 @@ npm --prefix frontend run build
 ## Author
 
 **Priyanka S V** — Software Developer Intern Candidate, Frigga Cloud Labs
-
-
+=======
+# Incident_lens
+>>>>>>> ec08950388e90acd0f379c220c640430c3a30e99
