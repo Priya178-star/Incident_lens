@@ -190,18 +190,19 @@ npm --prefix frontend run build
 ---
 
 ## Screenshots
+## Screenshots
 
 ### Reliability Overview (Light Mode)
-![Reliability Overview Light Mode](docs/screenshots/dashboard-light.png)
+![Dashboard Light Mode](docs/screenshots/dashboard-light.png)
 
 ### Reliability Overview (Dark Mode)
-![Reliability Overview Dark Mode](docs/screenshots/dashboard-dark.png)
+![Dashboard Dark Mode](docs/screenshots/dashboard-dark.png)
 
-### Incident War Room (`INC-1007`) — Stepper, Root Cause & Runbook Checklist
+### Incident War Room
 ![Incident War Room](docs/screenshots/incident-warroom.png)
 
 ### One-Click Blameless Markdown Postmortem Export
-![Postmortem Export Modal](docs/screenshots/postmortem-export.jpg)
+![Postmortem Export](docs/screenshots/postmortem-export.jpg)
 
 ### Service Catalog & Derived Live Health
 ![Service Catalog](docs/screenshots/services-catalog.png)
